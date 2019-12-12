@@ -1,4 +1,3 @@
-# Release Notes
 ### Bitnobi December 2019 Pilot release
 
 ### Overview:
