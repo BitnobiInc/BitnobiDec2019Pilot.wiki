@@ -45,7 +45,7 @@ The docker command `docker network ls` can be used to inspect the networks.
 
 Go to the bitnobi folder (`cd ~/bitnobi`) and create a bash script `start-bitnobi-be.sh` with the following contents:
 ```
-#!/bin/bash    #!/bin/bash
+#!/bin/bash
 
 rm "$(pwd)"/logs/*
 
