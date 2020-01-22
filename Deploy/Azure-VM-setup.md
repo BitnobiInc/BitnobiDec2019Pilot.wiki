@@ -23,6 +23,7 @@ Confirm password:
 Inbound port rules:
 SSH(22)  - to allow remotely connecting to the VM once it is started
 ```
+Remember the Username and Password you specified above. These are the credentials you will need to log into the VM via SSH.
 
 ### 3. Disks
 in the **Disks** section enter the following:
@@ -74,7 +75,7 @@ Backup: off
 ### 7. Open more ports
 Once the VM is created, go to the `Networking` section of the VM, press the `Add inbound port rule` and enter:
 ```
-Destination port ranges: 8000
+Destination port ranges: 3000
 Protocol: TCP
 Action: Allow
 Name: Bitnobi
