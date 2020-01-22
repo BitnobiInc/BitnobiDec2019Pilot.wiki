@@ -87,6 +87,7 @@ Protocol: TCP
 Action: Allow
 Name: Jupyter-notebooks
 ```
+Note the `NIC Public IP` value. This is the IP address that you will use to SSH to the new VM.
 
 ### 8. Log into the new VM
 Use SSH (e.g. with the `putty` application on Windows, or `terminal` and `ssh` on Mac) to log into your new VM. Now you can continue with the Bitnobi deployment instructions in the [[Deploy Bitnobi]] page.
