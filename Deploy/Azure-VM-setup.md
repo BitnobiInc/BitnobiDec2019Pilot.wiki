@@ -1,4 +1,4 @@
-Here are the steps and parameters used to create an Azure VM for deploying Bitnobi during April, 2019. The cost for running this VM for two days (mostly idle) was around $5 CAD.
+Here is one example of the steps and parameters used to create an Azure VM for deploying Bitnobi.
 
 ### 1. Start:
 * log into https://portal.azure.com with your Azure account
@@ -10,13 +10,15 @@ in the **Basics** section enter the following:
 Subscription: Free trial
 Resource group: Bitnobi-test
 VM name: bitnobi-1
-Region: East US
+Region: (US) Central US
 Image: Ubuntu Server 18.04 LTS
-Size: Standard (2 vcpu, 8 GB RAM)
+Size: Standard D2s v3 (2 vcpu, 8 GB RAM)
 
-Admin account:
+Administrator account:
+Authentication type: Password
 Username: bitnobi
 Password: <your password>
+Confirm password: 
 
 Inbound port rules:
 SSH(22)  - to allow remotely connecting to the VM once it is started
@@ -31,15 +33,15 @@ Press the link `Create and attach a new disk` and enter the following:
 ```
 Disk type: Standard HDD
 Name: bitnobi-1_DataDisk_0
-Size (GiB): 80
+Size (GiB): 64
 Source type: None (empty disk)
 ```
 
 ### 4. Networking:
 in the **Networking** section enter the following:
 ```
-Virtual network: Bitnobi-test-vnet
-Subnet: default (10.0.0.0/24)
+Virtual network: Bitnobi-test-vnet 
+Subnet: default
 Public IP: bitnobi-1-ip
 
 NIC network security group: Basic
