@@ -2,6 +2,15 @@ By default, Bitnobi is bundled with a self-signed certificate to support HTTPS a
 
 Log into the server and open a terminal window for the following steps. 
 
+### 0. Verify that Docker is installed
+
+Bitnobi is distributed as docker images and so docker community edition must be installed on your target server. To test if docker is installed type the command `docker -v` and it should return something like:
+```
+Docker version 19.03.5, build 633a0ea838
+```
+If you need to install docker, instructions can be found at https://docs.docker.com/install/linux/docker-ce/ubuntu/ .
+
+
 ### 1. Remove Old Bitnobi Deployment
 If you have a previously installed Bitnobi container and image you need to remove it prior to installing a new one.
 The docker command `docker ps -a` will list which containers are present and `docker images` will list the images loaded on the server.
