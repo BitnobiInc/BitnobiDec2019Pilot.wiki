@@ -8,15 +8,41 @@ Bitnobi is distributed as docker images and so docker community edition must be 
 ```
 Docker version 19.03.5, build 633a0ea838
 ```
-If you need to install docker, instructions can be found at https://docs.docker.com/install/linux/docker-ce/ubuntu/ .
+If you need to install docker, Here is the condensed sequence of commands :
+```
+sudo apt update
+
+sudo apt install \
+    apt-transport-https \
+    ca-certificates \
+    curl \
+    gnupg-agent \
+    software-properties-common
+    
+curl -fsSL https://download.docker.com/linux/ubuntu/gpg | sudo apt-key add -
+
+sudo add-apt-repository \
+   "deb [arch=amd64] https://download.docker.com/linux/ubuntu \
+   $(lsb_release -cs) \
+   stable"
+   
+sudo apt update
+
+sudo apt install docker-ce
+
+sudo groupadd docker
+
+sudo usermod -aG docker $USER
+```
+
+These were extracted from the following links:
+* https://docs.docker.com/install/linux/docker-ce/ubuntu/ 
+* https://docs.docker.com/install/linux/linux-postinstall/#manage-docker-as-a-non-root-user
 
 
 ### 1. Remove Old Bitnobi Deployment
 If you have a previously installed Bitnobi container and image you need to remove it prior to installing a new one.
 The docker command `docker ps -a` will list which containers are present and `docker images` will list the images loaded on the server.
-
-If you are getting permission errors trying to run docker on linux, please have a look at:
-https://docs.docker.com/install/linux/linux-postinstall/#manage-docker-as-a-non-root-user
 
 Bitnobi runs one docker container for the front-end and another for the backend. The following commands will remove the existing bitnobi containers and images:
 ```
