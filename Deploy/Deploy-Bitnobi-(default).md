@@ -35,6 +35,8 @@ sudo groupadd docker
 sudo usermod -aG docker $USER
 ```
 
+After executing the above commands, you need to logout and login again for the `usermod` change to take effect.
+
 These were extracted from the following links:
 * https://docs.docker.com/install/linux/docker-ce/ubuntu/ 
 * https://docs.docker.com/install/linux/linux-postinstall/#manage-docker-as-a-non-root-user
