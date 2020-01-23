@@ -8,7 +8,7 @@ Bitnobi is distributed as docker images and so docker community edition must be 
 ```
 Docker version 19.03.5, build 633a0ea838
 ```
-If you need to install docker, Here is the condensed sequence of commands :
+If you need to install docker, Here is the condensed sequence of commands. Noter that you need to type `y` after some of them. :
 ```
 sudo apt update
 
