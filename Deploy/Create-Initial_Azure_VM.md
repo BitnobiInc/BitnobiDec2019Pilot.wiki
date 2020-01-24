@@ -1,4 +1,8 @@
-Here is one example of the steps and parameters used to create an Azure VM for deploying Bitnobi.
+An Azure VM can be used to run Bitnobi.
+
+The first time you will need to create a VM specifying a lot of details. Once you have one VM, we recommend that you create a custom image from it. This allows you to deploy a new VM with a single Azure command.
+
+Here is an example of the steps needed to create an Azure VM suitable for running the pilot version of Bitnobi. Please subsititute your values for the Subscription, Resource group, VM name, username etc.
 
 ### 1. Start:
 * log into https://portal.azure.com with your Azure account
@@ -7,12 +11,12 @@ Here is one example of the steps and parameters used to create an Azure VM for d
 ### 2. Basics
 in the **Basics** section enter the following:
 ```
-Subscription: Free trial
-Resource group: Bitnobi-test
-VM name: bitnobi-1
+Subscription: mySubscription
+Resource group: myResourceGroup
+VM name: myVM
 Region: (US) Central US
 Image: Ubuntu Server 18.04 LTS
-Size: Standard D2s v3 (2 vcpu, 8 GB RAM)
+Size: Standard B2ms (2 vcpu, 8 GB RAM)
 
 Administrator account:
 Authentication type: Password
@@ -33,7 +37,7 @@ OS disk type: Premium SSD
 Press the link `Create and attach a new disk` and enter the following:
 ```
 Disk type: Standard HDD
-Name: bitnobi-1_DataDisk_0
+Name: myVM_DataDisk_0
 Size (GiB): 64
 Source type: None (empty disk)
 ```
@@ -41,9 +45,9 @@ Source type: None (empty disk)
 ### 4. Networking:
 in the **Networking** section enter the following:
 ```
-Virtual network: Bitnobi-test-vnet 
+Virtual network: myVM-vnet 
 Subnet: default
-Public IP: bitnobi-1-ip
+Public IP: myVM-ip
 
 NIC network security group: Basic
 Public inbound ports: Allow selected ports
@@ -69,8 +73,8 @@ Backup: off
 
 ### 6. Review and Create
 * Review the parameters and press `Create`.
-* trial deployment took about 2 minutes.
-* note down the IP address for your new VM. This will be needed to connect up to SSH.
+* deployment can take about 2 minutes.
+
 
 ### 7. Open more ports
 Once the VM is created, go to the `Networking` section of the VM, press the `Add inbound port rule` and enter:
@@ -87,12 +91,14 @@ Protocol: TCP
 Action: Allow
 Name: Jupyter-notebooks
 ```
-Note the `NIC Public IP` value. This is the IP address that you will use to SSH to the new VM.
+Note the `NIC Public IP` value. This is the IP address that you will use to SSH to the new VM. Alternatively you can assign a DNS name once the VM is created.
 
 ### 8. Log into the new VM
 Use SSH (e.g. with the `putty` application on Windows, or `terminal` and `ssh` on Mac) to log into your new VM. Now you can continue with the Bitnobi deployment instructions in the [[Deploy Bitnobi]] page.
 
-Note that you need to mount the data drive that you allocated in the "Disks" section above. This can be done in the bash shell following the instructions in https://docs.microsoft.com/en-us/azure/virtual-machines/linux/attach-disk-portal
+Note that you need to mount the data drive that you allocated in the "Disks" section above. This can be done in the bash shell following the instructions in https://docs.microsoft.com/en-us/azure/virtual-machines/linux/attach-disk-portal#connect-to-the-linux-vm-to-mount-the-new-disk
+
+You may want to restart the VM to verify that the automount of the /datadrive is working correctly.
 
 You can use the `df -H` command to verify what disks are mounted.
 
