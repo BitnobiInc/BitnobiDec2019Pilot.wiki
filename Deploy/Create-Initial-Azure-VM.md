@@ -96,11 +96,54 @@ Note the `NIC Public IP` value. This is the IP address that you will use to SSH 
 ### 8. Log into the new VM
 Use SSH (e.g. with the `putty` application on Windows, or `terminal` and `ssh` on Mac) to log into your new VM. Now you can continue with the Bitnobi deployment instructions in the [[Deploy Bitnobi]] page.
 
+### 9. Mount Data Drive
 Note that you need to mount the data drive that you allocated in the "Disks" section above. This can be done in the bash shell following the instructions in https://docs.microsoft.com/en-us/azure/virtual-machines/linux/attach-disk-portal#connect-to-the-linux-vm-to-mount-the-new-disk
 
 You may want to restart the VM to verify that the automount of the /datadrive is working correctly.
 
 You can use the `df -H` command to verify what disks are mounted.
+
+### 10. Deploy Docker
+Bitnobi is distributed as docker images and so docker community edition must be installed on your VM. To test if docker is installed type the command `docker -v` and it should return something like:
+```
+Docker version 19.03.5, build 633a0ea838
+```
+If you need to install docker, Here is the condensed sequence of commands. Note that you need to type `y` after some of them. :
+```
+sudo apt update
+
+sudo apt install \
+    apt-transport-https \
+    ca-certificates \
+    curl \
+    gnupg-agent \
+    software-properties-common
+    
+curl -fsSL https://download.docker.com/linux/ubuntu/gpg | sudo apt-key add -
+
+sudo add-apt-repository \
+   "deb [arch=amd64] https://download.docker.com/linux/ubuntu \
+   $(lsb_release -cs) \
+   stable"
+   
+sudo apt update
+
+sudo apt install docker-ce
+
+sudo groupadd docker
+
+sudo usermod -aG docker $USER
+```
+
+After executing the above commands, you need to logout and login again for the `usermod` change to take effect.
+Note that if you create a custom image from this VM, you will need to run the `usermod` change again on any VM that you create with the image.
+
+These were extracted from the following links:
+* https://docs.docker.com/install/linux/docker-ce/ubuntu/ 
+* https://docs.docker.com/install/linux/linux-postinstall/#manage-docker-as-a-non-root-user
+
+
+
 
 
 
