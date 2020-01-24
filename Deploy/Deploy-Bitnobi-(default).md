@@ -63,9 +63,16 @@ docker pull demo.bitnobi.com:5043/bitnobi-fe-dec-2019-pilot
 docker pull demo.bitnobi.com:5043/bitnobi-jupyter-dec-2019-pilot
 docker pull demo.bitnobi.com:5043/bitnobi-mongodb-dec-2019-pilot
 ```
-The pull requests can take a few minutes to complete.
+The pull requests can take a few minutes to complete. Once they are available use the following docker commands to give them an alternative set of tags:
+```
+docker image tag demo.bitnobi.com:5043/bitnobi-be-dec-2019-pilot bitnobi-backend
+docker image tag demo.bitnobi.com:5043/bitnobi-fe-dec-2019-pilot bitnobi-frontend
+docker image tag demo.bitnobi.com:5043/bitnobi-jupyter-dec-2019-pilot bitnobi-jupyter
+docker image tag demo.bitnobi.com:5043/bitnobi-mongodb-dec-2019-pilot bitnobi-mongodb
+```
 
 ### 3. Create Bitnobi Directories
+We recommend using a directory located in a drive with 60GB for holding the Bitnobi working data. If you used the Azure VM instructions, this will be in the `/datadrive` directory. You can use the `df -H` command to verify what drives are mounted and their size.
 Create a directory for holding Bitnobi shell commands, logs and backup files. For example:
 ```
 cd ~
