@@ -8,7 +8,7 @@ Bitnobi is distributed as docker images and so docker community edition must be 
 ```
 Docker version 19.03.5, build 633a0ea838
 ```
-If you need to install docker, Here is the condensed sequence of commands. Noter that you need to type `y` after some of them. :
+If you need to install docker, Here is the condensed sequence of commands. Note that you need to type `y` after some of them. :
 ```
 sudo apt update
 
@@ -43,7 +43,7 @@ These were extracted from the following links:
 
 
 ### 1. Remove Old Bitnobi Deployment
-If you have a previously installed Bitnobi container and image you need to remove it prior to installing a new one.
+If you have a previously installed Bitnobi containers and images you need to remove them prior to installing a new ones.
 The docker command `docker ps -a` will list which containers are present and `docker images` will list the images loaded on the server.
 
 Bitnobi runs one docker container for the front-end and another for the backend. The following commands will remove the existing bitnobi containers and images:
@@ -55,11 +55,13 @@ docker rmi <bitnobi fe image name> <bitnobi be image name>
 ```
 
 ### 2. Obtain Bitnobi Docker Images
-login to the Bitnobi docker repository using your assigned userid/password and then pull the image to your server.
+Login to the Bitnobi docker repository using your assigned userid/password and then pull the following images to your server.
 ```
 docker login demo.bitnobi.com:5043
-docker pull demo.bitnobi.com:5043/bitnobi-fe-oct-2019-pilot
-docker pull demo.bitnobi.com:5043/bitnobi-oct-2019-pilot
+docker pull demo.bitnobi.com:5043/bitnobi-be-dec-2019-pilot
+docker pull demo.bitnobi.com:5043/bitnobi-fe-dec-2019-pilot
+docker pull demo.bitnobi.com:5043/bitnobi-jupyter-dec-2019-pilot
+docker pull demo.bitnobi.com:5043/bitnobi-mongodb-dec-2019-pilot
 ```
 The pull requests can take a few minutes to complete.
 
