@@ -1,6 +1,6 @@
 Once you have created one VM, we recommend that you create a custom image from it. This allows you to deploy a new VM with a single Azure command.
 
-Here is an example of the steps needed to create an Azure custom image Azure CLI commands. It is based on the documentation in  https://docs.microsoft.com/en-us/azure/virtual-machines/linux/capture-image. Please subsititute your values for the Resource group, VM name, image name etc.
+There are many ways to create Azure custom images. Here is an example of the steps using Azure CLI commands. It is based on the documentation in  https://docs.microsoft.com/en-us/azure/virtual-machines/linux/capture-image. Please subsititute your values for the Resource group, VM name, image name etc.
 
 ### Deprovision the VM
 
