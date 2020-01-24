@@ -14,7 +14,7 @@ az vm create \
     --admin-password myPassword
 ```
 Creating this VM may take a couple of minutes. 
-Note that in this example we are using username/password authentication via SSH whic is only recommended for testing purposes.
+Note that in this example we are using username/password authentication via SSH which is only recommended for testing purposes.
 For production use it is more secure to generate and use an RSA public key for login, and this is described in the Azure documentation.
 
 In the Azure portal, navigate to "Home > Virtual machines > myVMfromImage" and go to the "Overview" section. 
