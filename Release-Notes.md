@@ -29,7 +29,7 @@ and Jupyter Notebooks for algorithm exploration.
 Also uses nginx to serve UI pages and provide a reverse-proxy to the backend container. 
 The purpose here was to improve the code maintainability and move away from the 
 old Angular.JS framework that had its final release in June 2018.
-* this distribution installs everything into two docker containers: one for UI, one for backend.
+* new distribution installs everything into 4 docker containers: UI, backend, MongoDB and Jupyter-notebook.
 
 
 ### Known limitations
