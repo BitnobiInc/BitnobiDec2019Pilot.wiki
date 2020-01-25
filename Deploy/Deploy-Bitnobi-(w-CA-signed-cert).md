@@ -2,6 +2,8 @@ If you have a signed SSL certificate from a Certificate Authority that you wish 
 
 Log into the server and open a terminal window for the following steps. 
 
+<instructions below are obsolete.. work-in-progress>
+
 
 ### 1. Remove Old Bitnobi Deployment
 If you have a previously installed Bitnobi container and image you need to remove it prior to installing a new one.
