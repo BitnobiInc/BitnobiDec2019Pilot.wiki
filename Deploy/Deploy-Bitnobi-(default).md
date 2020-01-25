@@ -66,68 +66,43 @@ docker pull demo.bitnobi.com:5043/bitnobi-mongodb-dec-2019-pilot
 The pull requests can take a few minutes to complete. Once they are available use the following docker commands to give them an alternative set of tags:
 ```
 docker image tag demo.bitnobi.com:5043/bitnobi-be-dec-2019-pilot bitnobi-backend
-docker image tag demo.bitnobi.com:5043/bitnobi-fe-dec-2019-pilot bitnobi-frontend
+docker image tag demo.bitnobi.com:5043/bitnobi-fe-dec-2019-pilot bitnobi-front-nginx
 docker image tag demo.bitnobi.com:5043/bitnobi-jupyter-dec-2019-pilot bitnobi-jupyter
 docker image tag demo.bitnobi.com:5043/bitnobi-mongodb-dec-2019-pilot bitnobi-mongodb
 ```
 
-### 3. Create Bitnobi Directories
-We recommend using a directory located in a drive with 60GB for holding the Bitnobi working data. If you used the Azure VM instructions, this will be in the `/datadrive` directory. You can use the `df -H` command to verify what drives are mounted and their size.
-Create a directory for holding Bitnobi shell commands, logs and backup files. For example:
+### 3. Deploy and Initialize Bitnobi
+
+Change to directory that is mounted on a drive >= 60GB. In our Azure VM creation example, we mounted a 60 GB drive on directory `/datadrive`:
 ```
-cd ~
-mkdir bitnobi
+cd /datadrive
+```
+
+You can now extract the Bitnobi scripts from the bitnobi-backend  docker image by temporarily mounting a container:
+```
+docker run --name temp-container-name bitnobi-backend /bin/true
+docker cp temp-container-name:/home/Bitnobi-V1/hostScripts bitnobi
+docker rm temp-container-name
+```
+If you run into permission problems in the /datadrive directory, you may need to change its ownership to the current user:
+```
+sudo chown -R $USER /datadrive
+```
+
+These extracted scripts externalize the storage of MongoDB data, Jupyter notebooks, log files and backup directory. There is one-time initialization phase during deployment after which the `start-all.sh` and `stop-all.sh` scripts can be used to start and stop Bitnobi.
+
+The initialization is done by the following sequence of commands
+```
 cd bitnobi
-mkdir backup
-mkdir logs
-```
-
-### 4. Create and Run the Backend Container
-Create a docker bridge network to allow private communications between the Bitnobi containers:
-```
-docker network create --driver bridge bitnobi-nw
-```
-The docker command `docker network ls` can be used to inspect the networks.
-
-Go to the bitnobi folder (`cd ~/bitnobi`) and create a bash script `start-bitnobi-be.sh` with the following contents:
-```
-#!/bin/bash
-
-rm "$(pwd)"/logs/*
-
-docker run -it \
---name bitnobi-be \
---cap-add IPC_LOCK \
---mount type=bind,source="$(pwd)"/backup,target=/home/Bitnobi-V1/backup \
---mount type=bind,source="$(pwd)"/logs,target=/root/.pm2/logs \
---mount type=bind,source=/etc/localtime,target=/etc/localtime,readonly \
---network=bitnobi-nw \
-demo.bitnobi.com:5043/bitnobi-oct-2019-pilot /bin/bash
-```
-* The --name option gives the name "bitnobi-be" to the new docker container
-* the --cap-add IPC_LOCK allows the vault process to lock memory to prevent it from swapping out.
-* the --mount backup option causes the backup directory in the container to map to the `~/bitnobi/backup` directory in the host. This allows the `bitnobiBackup.sh` command to store backups in the host filesystem rather than inside the container.
-* the --mount logs option causes the logs directory in the container to map to the `~/bitnobi/logs` directory in the host. This makes it easier to get at the logs in the host filesystem rather than having to go to the docker container.
-* the --mount localtime option causes the container to use the same timezone as the host
-* the --network=bitnobi-nw option connects the container to the `bitnobi-nw` bridge network that we created in a previous step.
-
-Once you have created this file, make it executable and run it:
-```
-  chmod a+x start-bitnobi-be.sh
-  ./start-bitnobi-be.sh
-```
-This will create the container then attach to a `bash` shell running in your new container. Any commands that you type now will be executed in the docker container.
-
-### 5. Initialize Email Settings
-Bitnobi needs access to an SMTP email server to send email to the user when a "forgot password" request is made. Bitnobi will otherwise run fine without this and you can skip this step if you do not have an email server available. 
-Run the following command and it will prompt you for:
-* an "mail from" value (e.g. bitnobi@demo.bitnobi.com), 
-* the hostname or IP address of your SMTP server (e.g. demo.bitnobi.com)
-* port number for SMTP server. If you are using the default port (25) then you can leave this value blank.
-```
+docker network create --driver bridge bitnobi_nw
+./setup-host.sh
 ./email-init-env.sh
+./init-mongodb.sh
+./init-bitnobi-be.sh
 ```
-This command will create the file `set_email_env.sh` which will be used by the `startScript.sh` command later. Should you need to change the email server settings at some later date, you can run this command again and the next invocation of `startScript.sh` will pick up the new values.
+The initialization will create files in the `config` subdirectory. The `bitnobi_env.list` file is used to set the environment variables for the bitnobi backend container during startup.
+
+
 
 Note that if you are using a `postfix` mail server on your host, you will need to
 modify its configuration to accept SMTP relay from docker containers.
@@ -141,111 +116,12 @@ and then restart postfix:
 ```
 
 ### 6. Start Bitnobi Processes
-Now we need to start the Bitnobi processes in the backend container. Enter the following commands:
-```
-cd /home/Bitnobi-V1
-./startScript.sh
-```
-this will start several processes and should generate output similar to:
-```
-┌────────────────┬────┬──────┬─────┬────────┬─────────┬────────┬───────┬───────────┬──────┬──────────┐
-│ App name       │ id │ mode │ pid │ status │ restart │ uptime │ cpu   │ mem       │ user │ watching │
-├────────────────┼────┼──────┼─────┼────────┼─────────┼────────┼───────┼───────────┼──────┼──────────┤
-│ auditServer    │ 1  │ fork │ 47  │ online │ 0       │ 1s     │ 0%    │ 54.6 MB   │ root │ disabled │
-│ mongod         │ 0  │ fork │ 23  │ online │ 0       │ 5s     │ 0%    │ 77.7 MB   │ root │ disabled │
-│ server         │ 2  │ fork │ 63  │ online │ 0       │ 1s     │ 38.5% │ 37.6 MB   │ root │ disabled │
-│ workflowserver │ 3  │ fork │ 80  │ online │ 0       │ 0s     │ 0%    │ 11.6 MB   │ root │ disabled │
-└────────────────┴────┴──────┴─────┴────────┴─────────┴────────┴───────┴───────────┴──────┴──────────┘
- Use `pm2 show <id|name>` to get more details about an app
-```
-Now press the key sequence `ctrl-p ctrl-q` to detach the container and return to the host shell.
-You can now run the `docker ps -a` command to verify that the container is still running, and it should return something like:
-```
-$ docker ps -a
-CONTAINER ID        IMAGE                                             COMMAND                  CREATED             STATUS              PORTS                                            NAMES
-822b74420347        demo.bitnobi.com:5043/bitnobi-oct-2019-pilot      "/bin/bash"              About an hour ago   Up About an hour    8000/tcp, 8888/tcp                               bitnobi-be
-```
+Once you have started Bitnobi (`./startAll.sh`), you can use the `docker stats` command to verify that all the
+containers are running.
 
-### 7. Create and Run the Frontend container
-Create a directory for nginx configuration and logs:
-```
-cd ~/bitnobi
-mkdir nginx
-cd nginx
-mkdir conf.d
-mkdir logs
-```
-Within the `conf.d` folder, create a file named `default.conf` with the following contents:
-```
-server {
-    listen       80 ssl;
-    listen       [::]:80 ssl;
-    server_name  localhost;
-    client_max_body_size  1000M;
 
-    ssl_certificate     /etc/ssl/certs/cert.pem;
-    ssl_certificate_key /etc/ssl/private/key.pem;
 
-    # proxy Bitnobi API calls to backend server
-    location /api/ {
-       proxy_pass "https://bitnobi-be:8000/";
-    }
-
-    # proxy Bitnobi socket io calls to backend server
-    location /socket.io/ {
-        proxy_pass "https://bitnobi-be:8000";
-        proxy_redirect off;
-
-        proxy_http_version 1.1;
-
-        proxy_set_header Upgrade $http_upgrade;
-        proxy_set_header Connection "Upgrade";
-
-        proxy_set_header Host $host;
-        proxy_set_header X-Real-IP $remote_addr;
-        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
-    }
-
-    location / {
-        root   /usr/share/nginx/html;
-        index  index.html index.htm;
-        try_files $uri $uri/ /index.html;
-    }
-
-    #error_page  404              /404.html;
-
-    # redirect server error pages to the static page /50x.html
-    #
-    error_page   500 502 503 504  /50x.html;
-    location = /50x.html {
-        root   /usr/share/nginx/html;
-    }
-}
-
-```
-
-Go to the bitnobi folder (`cd ~/bitnobi`) and create a bash script `start-bitnobi-fe.sh` with the following contents:
-```
-#!/bin/bash
-
-rm "$(pwd)"/nginx/logs/*
-
-docker run -d --rm -p 3000:80 \
---name bitnobi-fe \
---mount type=bind,source="$(pwd)"/nginx/logs,target=/var/log/nginx \
---mount type=bind,source="$(pwd)"/nginx/conf.d,target=/etc/nginx/conf.d \
---mount type=bind,source=/etc/localtime,target=/etc/localtime,readonly \
---network=bitnobi-nw \
-demo.bitnobi.com:5043/bitnobi-fe-oct-2019-pilot
-```
-Once you have created this file, make it executable and run it:
-```
-  chmod a+x start-bitnobi-fe.sh
-  ./start-bitnobi-fe.sh
-```
-This runs the bitnobi-fe image in detached mode and automatically starts nginx. Mounts the nginx configuration from `~/bitnobi/nginx/conf.d/default.conf`. Using `docker stop bitnobi-fe` will stop the container and delete it. 
-
-### 8. Open Bitnobi UI
+### 7. Open Bitnobi UI
 Now open a Chrome browser and navigate to `https://<server name>:3000`. This should open the Bitnobi main page. Please note that because you are using a self-signed certificate the browser will generate warnings the first time that you access the Bitnobi site.
 
 ### 9. Create Admin User
