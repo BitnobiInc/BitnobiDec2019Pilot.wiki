@@ -46,12 +46,9 @@ These were extracted from the following links:
 If you have a previously installed Bitnobi containers and images you need to remove them prior to installing a new ones.
 The docker command `docker ps -a` will list which containers are present and `docker images` will list the images loaded on the server.
 
-Bitnobi runs one docker container for the front-end and another for the backend. The following commands will remove the existing bitnobi containers and images:
+The following commands will remove the existing bitnobi containers and images:
 ```
-docker stop bitnobi-fe
-docker stop bitnobi-be
-docker rm bitnobi-be
-docker rmi <bitnobi fe image name> <bitnobi be image name>
+...tbd
 ```
 
 ### 2. Obtain Bitnobi Docker Images
