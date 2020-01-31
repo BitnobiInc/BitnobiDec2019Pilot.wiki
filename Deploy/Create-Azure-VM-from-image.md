@@ -17,9 +17,10 @@ Creating this VM may take a couple of minutes.
 Note that in this example we are using username/password authentication via SSH which is only recommended for testing purposes.
 For production use it is more secure to generate and use an RSA public key for login, and this is described in the Azure documentation.
 
+### Connecting to the VM via SSH
 In the Azure portal, navigate to "Home > Virtual machines > myVMfromImage" and go to the "Overview" section. 
 There you will find the public IP address of the VM. 
-You can if you wish also assign a DNS name to this VM.
+You can if you wish also assign a DNS name to this VM, on the azure domain. Note that you may need to try a few server names until you find one that is not already taken. For example: test-bitnobi-1.centralus.cloudapp.azure.com. You can then use the FQDN to access your Bitnobi fronend once it is deployed and started.
 
 Use SSH (e.g. with the `PuTTY` application on Windows, or `terminal` and `ssh` on Mac) to log into your new VM using the username and password that you specified. 
 
