@@ -144,6 +144,8 @@ These were extracted from the following links:
 
 ### 11. Deploy Postfix
 Bitnobi needs to send an email for `forgot password` requests. If you do not have an existing SMTP server that Bitnobi can use to help with forwarding email, then it is recommended to install a Postfix service on your Ubuntu VM.
+First check to confirm that postfix is not already installed in your VM by running the `service --status-all` command. If postfix is listed then it is already installed and you do not need to run the folowing steps to install it.
+
 ```
 sudo apt update
 sudo apt install mailutils
