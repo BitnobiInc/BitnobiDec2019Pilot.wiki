@@ -142,20 +142,6 @@ These were extracted from the following links:
 * https://docs.docker.com/install/linux/docker-ce/ubuntu/ 
 * https://docs.docker.com/install/linux/linux-postinstall/#manage-docker-as-a-non-root-user
 
-### 11. Deploy Postfix
-Bitnobi needs to send an email for `forgot password` requests. If you do not have an existing SMTP server that Bitnobi can use to help with forwarding email, then it is recommended to install a Postfix service on your Ubuntu VM.
-First check to confirm that postfix is not already installed in your VM by running the `service --status-all` command. If postfix is listed then it is already installed and you do not need to run the folowing steps to install it.
-
-```
-sudo apt update
-sudo apt install mailutils
-```
-Accept the defaults while installing mailutils (press `TAB` to move to the `OK` button, then press `ENTER`.
-
-
-These were extracted from the following link:
-* https://www.digitalocean.com/community/tutorials/how-to-install-and-configure-postfix-as-a-send-only-smtp-server-on-ubuntu-16-04.
-
 
 
 
