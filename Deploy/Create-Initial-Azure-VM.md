@@ -142,7 +142,7 @@ These were extracted from the following links:
 * https://docs.docker.com/install/linux/docker-ce/ubuntu/ 
 * https://docs.docker.com/install/linux/linux-postinstall/#manage-docker-as-a-non-root-user
 
-11. Deploy Postfix
+### 11. Deploy Postfix
 Bitnobi needs to send an email for `forgot password` requests. If you do not have an existing SMTP server that Bitnobi can use to help with forwarding email, then it is recommended to install a Postfix service on your Ubuntu VM.
 ```
 sudo apt update
