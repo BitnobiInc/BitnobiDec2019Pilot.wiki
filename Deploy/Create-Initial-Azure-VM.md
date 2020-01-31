@@ -150,7 +150,7 @@ First check to confirm that postfix is not already installed in your VM by runni
 sudo apt update
 sudo apt install mailutils
 ```
-Accept the defaults while installing mailutils.
+Accept the defaults while installing mailutils (press `TAB` to move to the `OK` button, then press `ENTER`.
 
 
 These were extracted from the following link:
