@@ -113,7 +113,7 @@ and then restart postfix:
 ```
 
 ### 6. Start Bitnobi Processes
-Once you have started Bitnobi (`./startAll.sh`), you can use the `docker stats` command to verify that all the
+Once you have started Bitnobi (`./start-all.sh`), you can use the `docker stats` command to verify that all the
 containers are running.
 
 
