@@ -1,48 +1,45 @@
-Once you have created a VM custom image, it takes only a single command to create a new VM from it.
+By default, Bitnobi is bundled with self-signed certificates to support HTTPS.
+These will generate browser warnings the first time that a user connects to your Bitnobi site. 
+For a proper configuration, the Bitnobi customer should obtain proper CA signed certificates to be install into the Bitnobi server.
 
+The following instructions describe the steps to obtain a letsencrypt certificate for an Azure VM running linux. More details on letsencrypt can be found on their website "https://letsencrypt.org/" and their documentation site "https://letsencrypt.org/docs/". Instructions for the `certbot` software were derived from "https://certbot.eff.org/lets-encrypt/ubuntubionic-other" and "https://certbot.eff.org/docs/using.html".
 
-Use your browser to log into to https://portal.azure.com and open the Azure Cloud Shell (>_ icon beside the Search bar in the top row). This will open a terminal window at the bottom of the browser window. 
+### 1. Setting a FQDN for your Azure VM.
+Use the Azure portal to navigate to the VM that has Bitnobi installed. In the Overview section there is a field displaying `DNS name`. If you have not set it yet, click on this field and enter a unique server name. If Azure indicates that the name is taken, enter a different name. When done press `Save`. This will generate a public FQDN for your VM. Please save a copy of your FQDN, you will need it for a later step.
 
-The following command will create the VM. 
-Please subsititute your values for the Resource group, VM name, image name, userid and password.
-```
-az vm create \
-    --resource-group myResourceGroup \
-    --name myVMfromImage \
-    --image myImage \
-    --admin-username azureuser \
-    --admin-password myPassword
-```
-Creating this VM may take a couple of minutes. 
-Note that in this example we are using username/password authentication via SSH which is only recommended for testing purposes.
-For production use it is more secure to generate and use an RSA public key for login, and this is described in the Azure documentation.
+### 2. Temporarily open up port 80
+The certbot software temporarily starts up a website to prove to letencrypt that you have control of this FQDN. To do this, port 80 must be accessible on your VM.
 
-### Connecting to the VM via SSH
-In the Azure portal, navigate to "Home > Virtual machines > myVMfromImage" and go to the "Overview" section. 
-There you will find the public IP address of the VM. 
-You can if you wish also assign a DNS name to this VM, on the azure domain. Note that you may need to try a few server names until you find one that is not already taken. For example: test-bitnobi-1.centralus.cloudapp.azure.com. You can then use the FQDN to access your Bitnobi fronend once it is deployed and started.
+Using the Azure portal, navigate to your VM's `Networking` settings. If port 80 is not in the list of "Inbound port rules", press the button `add an inbound port rule` and add port 80 to the `Destination port ranges` field.
 
-Use SSH (e.g. with the `PuTTY` application on Windows, or `terminal` and `ssh` on Mac) to log into your new VM using the username and password that you specified. 
+### 3. Install Certbot into your VM
+The `certbot` software (certbot.eff.org) is what generates and renews certificates for your VM. 
 
-You may find that executing docker commands (e.g. `docker images`) gives a permission error. In this case you should run:
-```
-sudo groupadd docker
-sudo usermod -aG docker $USER
-```
-then close the SSH session and log back in again.
+First you need to connect to your VM via SSH.
 
-You may also need to open up the Bitnobi network ports. 
-In the Azure portal, go to the `Networking` section of the VM, press the `Add inbound port rule` and enter:
+You'll need to add the Certbot PPA to your list of repositories. To do so, run the following commands:
 ```
-Destination port ranges: 3000
-Protocol: TCP
-Action: Allow
-Name: Bitnobi
+sudo apt-get update
+sudo apt-get install software-properties-common
+sudo add-apt-repository universe
+sudo add-apt-repository ppa:certbot/certbot
+sudo apt-get update
 ```
-Press the `Save` button and then add another rule:
+
+Run this command to install Certbot.
 ```
-Destination port ranges: 8888
-Protocol: TCP
-Action: Allow
-Name: Jupyter-notebooks
+sudo apt-get install certbot
+```
+
+run this command to get a certificate. Certbot will temporarily spin up a webserver on your machine. It will prompt you to for an email address, request agreement of license, and the FQDN of your VM (e.g. test-bitnobi-1.centralus.cloudapp.azure.com).
+```
+sudo certbot certonly --standalone
+```
+
+All generated keys and issued certificates can be found in /etc/letsencrypt/live/$domain
+
+4. Examine certificate contents
+If for example your FQDN is test-bitnobi-1.centralus.cloudapp.azure.com , you can check it with the following command:
+```
+sudo openssl x509 -in /etc/letsencrypt/live/test-bitnobi-1.centralus.cloudapp.azure.com/fullchain.pem -noout -text
 ```
