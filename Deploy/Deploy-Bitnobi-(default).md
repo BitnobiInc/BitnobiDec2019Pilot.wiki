@@ -1,4 +1,4 @@
-By default, Bitnobi is bundled with a self-signed certificate to support HTTPS and this page describes the deployment steps with the bundled certificate. Self-signed certificates will generate browser warnings the first time that a user connects to your Bitnobi site. If you have a CA signed certificate and wish to use it instead, please see [[this section|Deploy Bitnobi (w CA signed cert)]] for the deployment steps.
+By default, Bitnobi is bundled with a self-signed certificate to support HTTPS and this page describes the deployment steps with the bundled certificate. Self-signed certificates will generate browser warnings the first time that a user connects to your Bitnobi site. If you have a CA signed certificate and wish to use it instead, please see [[this section|Deploy Bitnobi (w CA signed cert)]] after completing the deployment steps below.
 
 Log into the server and open a terminal window for the following steps. 
 
@@ -99,9 +99,10 @@ docker network create --driver bridge bitnobi_nw
 ```
 The initialization will create files in the `config` subdirectory. The `bitnobi_env.list` file is used to set the environment variables for the bitnobi backend container during startup.
 
+Bitnobi's "forgot password" function needs to email a reset link to a user, and so Bitnobi needs access to an email host.
+Note that if you plan to install Bitnobi into a cloud environments like Azure, it will likely block the anonymous SMTP port 25 and you may be required to use an authenticated email service such as SendGrid.
 
-
-Note that if you are using a `postfix` mail server on your host, you will need to
+If you are using a `postfix` mail server on your host, you will need to
 modify its configuration to accept SMTP relay from docker containers.
 To do this edit the `/etc/postfix/main.cf` file to modify the `mynetworks` line to contain:
 ```
@@ -115,8 +116,6 @@ and then restart postfix:
 ### 6. Start Bitnobi Processes
 Once you have started Bitnobi (`./start-all.sh`), you can use the `docker stats` command to verify that all the
 containers are running.
-
-
 
 ### 7. Open Bitnobi UI
 Now open a Chrome browser and navigate to `https://<server name>:3000`. This should open the Bitnobi main page. Please note that because you are using a self-signed certificate the browser will generate warnings the first time that you access the Bitnobi site.
