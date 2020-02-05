@@ -4,7 +4,7 @@
   - [[Create Initial Azure VM]]
   - [[Create Azure VM image]]
   - [[Create Azure VM from image]]
-  - [[Create letencrypt cert on Azure VM]]
+  - [[Create letsencrypt cert on Azure VM]]
 - Deploy Bitnobi
   - [[Deploy Bitnobi (default)]]
   - [[Deploy Bitnobi (w CA signed cert)]]
