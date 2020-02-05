@@ -31,7 +31,7 @@ Run this command to install Certbot.
 sudo apt-get install certbot
 ```
 
-run this command to get a certificate. Certbot will temporarily spin up a webserver on your machine. It will prompt you to for an email address, request agreement of license, and the FQDN of your VM (e.g. test-bitnobi-1.centralus.cloudapp.azure.com).
+Run this command to get a certificate. Certbot will temporarily spin up a webserver on your machine. It will prompt you to for an email address, request agreement of license, and the FQDN of your VM (e.g. test-bitnobi-1.centralus.cloudapp.azure.com).
 ```
 sudo certbot certonly --standalone
 ```
@@ -39,7 +39,7 @@ sudo certbot certonly --standalone
 All generated keys and issued certificates can be found in /etc/letsencrypt/live/$domain
 
 4. Examine certificate contents
-If for example your FQDN is test-bitnobi-1.centralus.cloudapp.azure.com , you can check it with the following command:
+For example if your VM's FQDN is `test-bitnobi-1.centralus.cloudapp.azure.com` , you can check the certificate with the following command:
 ```
 sudo openssl x509 -in /etc/letsencrypt/live/test-bitnobi-1.centralus.cloudapp.azure.com/fullchain.pem -noout -text
 ```
