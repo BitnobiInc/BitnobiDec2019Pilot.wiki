@@ -12,7 +12,7 @@ docker stop bitnobi-frontend
 
 ### 2. Modify Bitnobi frontend start script.
 
-Go to the directory in which you installed bitnobi and use a text editor edit the file `start-bitnobi-fe.sh`. Add two lines to mount the certificates as follows. Substitute your FQDN for `test-bitnobi-1.centralus.cloudapp.azure.com`:
+Go to the directory in which you installed bitnobi and use a text editor edit the file `start-bitnobi-fe.sh`. Add two lines to mount the certificates as follows. Substitute your FQDN for `test-bitnobi-1.centralus.cloudapp.azure.com`. If your certificate and key are not from letsencrypt, then use your certificate and key path for the `source=` value:
 
 ```
 #!/bin/bash
