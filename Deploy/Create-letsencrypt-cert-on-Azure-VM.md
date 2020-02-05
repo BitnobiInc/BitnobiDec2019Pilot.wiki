@@ -4,7 +4,7 @@ For a proper configuration, the Bitnobi customer should obtain proper CA signed 
 
 The following instructions describe the steps to obtain a letsencrypt certificate for an Azure VM running linux. More details on letsencrypt can be found on their website "https://letsencrypt.org/" and their documentation site "https://letsencrypt.org/docs/". Instructions for the `certbot` software were derived from "https://certbot.eff.org/lets-encrypt/ubuntubionic-other" and "https://certbot.eff.org/docs/using.html".
 
-### 1. Setting a FQDN for your Azure VM.
+### 1. Setting an FQDN for your Azure VM.
 Use the Azure portal to navigate to the VM that has Bitnobi installed. In the Overview section there is a field displaying `DNS name`. If you have not set it yet, click on this field and enter a unique server name. If Azure indicates that the name is taken, enter a different name. When done press `Save`. This will generate a public FQDN for your VM. Please save a copy of your FQDN, you will need it for a later step.
 
 ### 2. Temporarily open up port 80
