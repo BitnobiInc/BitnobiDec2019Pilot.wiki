@@ -1,6 +1,6 @@
 If you have a signed SSL certificate from a Certificate Authority that you wish to use with Bitnobi, you need take some extra steps after deploying Bitnobi. 
 
-The example below uses certificates obtained from letsencrypt. Instructions for obtaining letsencrypt for an Azure VM are [[here]]. If you are using a certificate from a different CA, you should update the paths for the location of your certificate and key.
+The example below uses certificates obtained from letsencrypt. Instructions for obtaining letsencrypt for an Azure VM are [[Create letsencrypt cert on Azure VM]]. If you are using a certificate from a different CA, you should update the paths for the location of your certificate and key.
 
 Please use `SSH` (`PuTTY` command in Windows) to log into your Bitnobi server.
 
