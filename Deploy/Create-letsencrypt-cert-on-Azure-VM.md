@@ -38,7 +38,7 @@ sudo certbot certonly --standalone
 
 All generated keys and issued certificates can be found in /etc/letsencrypt/live/$domain
 
-4. Examine certificate contents
+### 4. Examine certificate contents
 For example if your VM's FQDN is `test-bitnobi-1.centralus.cloudapp.azure.com` , you can check the certificate with the following command:
 ```
 sudo openssl x509 -in /etc/letsencrypt/live/test-bitnobi-1.centralus.cloudapp.azure.com/fullchain.pem -noout -text
