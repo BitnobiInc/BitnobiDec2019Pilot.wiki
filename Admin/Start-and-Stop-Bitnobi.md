@@ -1,11 +1,13 @@
 
 # Stopping Bitnobi
-Open a terminal session on the server and run the `docker ps -a` command to verify that the container is still running. This should display something like:
+Open a terminal session on the server and run the `docker ps -a` command to verify that the Bitnobi containers are still running. This should display something like:
 ```
 $ docker ps -a
-CONTAINER ID        IMAGE               COMMAND             CREATED             STATUS                    PORTS                                            NAMES
-fd816960b403        bitnobi             "/bin/bash"         4 minutes ago       Up 4 minutes              0.0.0.0:8000->8000/tcp, 0.0.0.0:8888->8888/tcp   bitnobi
-e3c8952f0236        hello-world         "/hello"            18 hours ago        Exited (0) 18 hours ago                                                    infallible_wiles
+CONTAINER ID        IMAGE                  COMMAND                  CREATED             STATUS              PORTS                    NAMES
+39e8f8f07692        tpl-bitnobi-frontend   "nginx -g 'daemon of…"   45 minutes ago      Up 45 minutes       0.0.0.0:3000->80/tcp     bitnobi-frontend
+fd6688d74b2d        tpl-bitnobi-backend    "/home/Bitnobi-V1/st…"   49 minutes ago      Up 49 minutes       8000/tcp                 bitnobi-backend
+aba3a18d83d1        tpl-bitnobi-mongodb    "docker-entrypoint.s…"   49 minutes ago      Up 49 minutes       27017/tcp                bitnobi-mongodb
+2e628c3c7c99        tpl-bitnobi-jupyter    "/bin/bash -c 'nohup…"   50 minutes ago      Up 49 minutes       0.0.0.0:8888->8888/tcp   bitnobi-jupyter
 ```
 Use the `docker attach bitnobi` command to attach your terminal session to the running container. Any commands that you type now will be executed in the container.
 Hit `Enter` and type `ctrl c` to halt the Jupyter process, then type `pm2 delete all` to halt the remaining Bitnobi processes.
