@@ -10,7 +10,7 @@ Some limitation of the current implementation:
 
 ### Backup
 1. Open a terminal session on your Bitnobi server (e.g. through SSH) and navigate to the main bitnobi directory (e.g. /datadrive/bitnobi).
-2. run `./backup-bitnobi.sh`. This halt all the bitnobi containers and will create a .tar.gz file in the `backup` directory under your main bitnobi directory. The current date and time will be part of the backup name. For example running `./backup-bitnobi.sh` on Febrary 13 at 15:39 would generate a file named `backup-20200213_1539.tar.gz`.
+2. run `./backup-bitnobi.sh`. This halts all the bitnobi containers and will create a .tar.gz file in the `backup` directory under your main bitnobi directory. The current date and time will be part of the backup name. For example running `./backup-bitnobi.sh` on Febrary 13 at 15:39 would generate a file named `backup-20200213_1539.tar.gz`.
 4. restart the Bitnobi containers by running the `./start-all.sh` command in the main Bitnobi directory.
 
 ### Restore a backup from the same server
