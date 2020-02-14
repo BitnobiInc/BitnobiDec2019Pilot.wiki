@@ -12,7 +12,7 @@ aba3a18d83d1        tpl-bitnobi-mongodb    "docker-entrypoint.s…"   49 minutes
 
 2. In the terminal session on your Bitnobi server navigate to the main bitnobi directory (e.g. /datadrive/bitnobi).
 3. run the `./stop-all.sh` command
-4. After a few seconds type `docker ps -a` to list the docker containers. This no longer show any bitnobi containers.
+4. After a few seconds type `docker ps -a` to list the docker containers. This should no longer show any bitnobi containers.
 
 # Starting Bitnobi
 1. Open a terminal session on the server and run the `docker ps -a` command to verify that none of the Bitnobi containers are running.
