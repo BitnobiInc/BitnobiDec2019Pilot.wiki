@@ -10,25 +10,45 @@ Some limitation of the current implementation:
 
 ### Backup
 1. Open a terminal session on your Bitnobi server (e.g. through SSH) and navigate to the main bitnobi directory (e.g. /datadrive/bitnobi).
-2. run `./backup-bitnobi.sh`. This halt all the bitnobi containers and will create a .tar.gz file in the `backup` directory under your main bitnobi directory. The current date and time will be part of the backup name. For example running `./backup-bitnobi.sh` on Febrary 13 at 15:39 would generate a file named "backup-20200213_1539.tar.gz".
+2. run `./backup-bitnobi.sh`. This halt all the bitnobi containers and will create a .tar.gz file in the `backup` directory under your main bitnobi directory. The current date and time will be part of the backup name. For example running `./backup-bitnobi.sh` on Febrary 13 at 15:39 would generate a file named `backup-20200213_1539.tar.gz`.
 4. restart the Bitnobi containers by running the `./start-all.sh` command in the main Bitnobi directory.
 
-### Restore
-1. halt and delete the previous Bitnobi container. The `stop` and `rm` commands take a few seconds to complete:
+### Restore a backup from the same server
+1. Open a terminal session on your Bitnobi server (e.g. through SSH) and navigate to the main bitnobi directory (e.g. /datadrive/bitnobi).
+2. run `sudo ./restore-bitnobi.sh  <backup-file-path>` substituting the path to the Bitnobi backup file you wish to restore. This will halt all Bitnobi containers and over-write the following files and folders:
 ```
-docker stop bitnobi
-docker rm bitnobi
+  common.sh
+  config
+  data
+  export
+  jupyter-notebooks
+  nginx
+  python
+  uploads
+  vault
 ```
-2. start up a new Bitnobi container:
+3. restart the Bitnobi containers by running the `./start-all.sh` command in the main Bitnobi directory.
+4. go to the logs directory and examine the `server-out.log` file. The start of this file should show a successful connection to MongoDB, and a vault status of "sealed":false. There should be no error messages.
+
+### Restore a backup from a different server
+1. If Bitnobi has not been installed on the target server, then proceed with the normal deployment instructions.
+2. Tranfer a copy the desired backup.xxx.tar.gz file to the target Bitnobi server (e.g. into /tmp).
+3. Open a terminal session on your Bitnobi server (e.g. through SSH) and navigate to the main bitnobi directory (e.g. /datadrive/bitnobi).
+4. Make copies of the `common.sh` and `config/bitnobi_env.list` files (e.g. naming the copies `common.sh.bak` and `bitnobi_env.list.bak`). The restore operation will exactly replicate the original Bitnobi configuration, but your target server likely is using a different Bitnobi image names, different email server, different MAILER_FROM address. The .bak files can act as your reference to adjust the Bitnobi configuration.
+4. run `sudo ./restore-bitnobi.sh  <backup-file-path>` substituting the path to the Bitnobi backup file you wish to restore. This will halt all Bitnobi containers and over-write the following files and folders:
 ```
-docker run -it \
--p 8000:8000 -p 8888:8888 \
---name bitnobi \
---cap-add IPC_LOCK \
---mount type=bind,source="$(pwd)"/bitnobiBackup,target=/home/Bitnobi-V1/backup \
---mount type=bind,source=/etc/localtime,target=/etc/localtime,readonly \
-bitnobi /bin/bash
+  common.sh
+  config
+  data
+  export
+  jupyter-notebooks
+  nginx
+  python
+  uploads
+  vault
 ```
-3. run `./bitnobiRestore.sh` specifying which backup sub-directory to use. For example `./bitnobiRestore.sh backup/backup-20180727_1218`
-4. run `./startScript.sh`
-5. detach from the container and leave it running using the `CTRL-p CTRL-q` key sequence.
+5. If necessary, use a text editor to fix up the `common.sh` file for the desired Bitnobi image names, . Also edit the `config/bitnobi_env.list` file to correct the email server or service key, as well as the MAILER_FROM address.
+6. restart the Bitnobi containers by running the `./start-all.sh` command in the main Bitnobi directory.
+7. go to the logs directory and examine the `server-out.log` file. The start of this file should show a successful connection to MongoDB, and a vault status of "sealed":false. There should be no error messages.
+
+
