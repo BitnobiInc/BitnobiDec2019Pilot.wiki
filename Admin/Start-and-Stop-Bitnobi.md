@@ -1,6 +1,6 @@
 
 # Stopping Bitnobi
-Open a terminal session on the server and run the `docker ps -a` command to verify that the Bitnobi containers are still running. This should display something like:
+1. Open a terminal session on the server and run the `docker ps -a` command to verify that the Bitnobi containers are still running. This should display something like:
 ```
 $ docker ps -a
 CONTAINER ID        IMAGE                  COMMAND                  CREATED             STATUS              PORTS                    NAMES
@@ -9,30 +9,10 @@ fd6688d74b2d        tpl-bitnobi-backend    "/home/Bitnobi-V1/st…"   49 minutes
 aba3a18d83d1        tpl-bitnobi-mongodb    "docker-entrypoint.s…"   49 minutes ago      Up 49 minutes       27017/tcp                bitnobi-mongodb
 2e628c3c7c99        tpl-bitnobi-jupyter    "/bin/bash -c 'nohup…"   50 minutes ago      Up 49 minutes       0.0.0.0:8888->8888/tcp   bitnobi-jupyter
 ```
-Use the `docker attach bitnobi` command to attach your terminal session to the running container. Any commands that you type now will be executed in the container.
-Hit `Enter` and type `ctrl c` to halt the Jupyter process, then type `pm2 delete all` to halt the remaining Bitnobi processes.
-This should display something like:
-```
-pm2 delete all
-[PM2] Applying action deleteProcessId on app [all](ids: 0,1,2,3)
-[PM2] [auditServer](1) ✓
-[PM2] [workflowserver](3) ✓
-[PM2] [server](2) ✓
-[PM2] [mongod](0) ✓
-┌──────────┬────┬──────┬─────┬────────┬─────────┬────────┬─────┬─────┬──────┬──────────┐
-│ App name │ id │ mode │ pid │ status │ restart │ uptime │ cpu │ mem │ user │ watching │
-└──────────┴────┴──────┴─────┴────────┴─────────┴────────┴─────┴─────┴──────┴──────────┘
- Use `pm2 show <id|name>` to get more details about an app
-```
-Type `exit` to leave and halt the docker container.
-Type `docker ps -a` to list the docker containers. This should show the bitnobi container status as "Exited":
-```
-docker ps -a
-CONTAINER ID        IMAGE               COMMAND             CREATED             STATUS                      PORTS               NAMES
-fd816960b403        bitnobi             "/bin/bash"         43 minutes ago      Exited (0) 16 seconds ago                       bitnobi
-e3c8952f0236        hello-world         "/hello"            19 hours ago        Exited (0) 19 hours ago                         infallible_wiles
-```
-If the container does not show as "Exited" use the `docker stop bitnobi` to halt the container.
+
+2. In the terminal session on your Bitnobi server navigate to the main bitnobi directory (e.g. /datadrive/bitnobi).
+3. run the `./stop-all.sh` command
+4. After a few seconds yype `docker ps -a` to list the docker containers. This no longer show any bitnobi containers.
 
 # Starting Bitnobi
 First use the `docker ps -a` command to verify that the status of the bitnobi container is "Exited".
