@@ -1,4 +1,4 @@
-The Bitnobi UI displays lists of Workflows, Policies and Reports that you have created and provides a common UI for managing lists of these items.
+The Bitnobi UI displays lists of Workflows, Policies and Reports that you have created and provides a common UI for managing and searching these items.
 
 ### Common List Behaviours
 * **Property Select Button Row** - a user can hide/unhide list item properties (e.g. Name, Description, User ) by clicking on the corresponding item in the top row of buttons ().
